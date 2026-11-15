@@ -865,15 +865,16 @@
               if (el && Object.prototype.hasOwnProperty.call(payload.metadata, id)) el.value = payload.metadata[id] ?? '';
             });
           }
-          const targetCase = validCases.includes(payload.activeLoadCase) ? payload.activeLoadCase : 'static';
-          // Restore a known case first, then switch to the saved active case using normal tab logic.
+          // Always open the Static ULS/SLS tab after importing a project,
+          // irrespective of the load case active when the file was saved.
+          // All four saved load-case inputs remain available when switching tabs.
           loadCaseStatesReady = false;
           activeLoadCase = 'static';
           restoreDesignInputs(loadCaseInputStates.static);
           loadCaseStatesReady = true;
-          selectLoadCase(targetCase);
+          selectLoadCase('static');
           calculate();
-          alert('Input file loaded successfully. All saved load cases and project details have been restored.');
+          alert('Input file loaded successfully. All saved load cases and project details have been restored. The Static ULS/SLS tab is now active.');
         } catch (error) {
           alert('Unable to load this input file. Please select a valid JSON file saved by this calculator.\n\n' + error.message);
         } finally {
