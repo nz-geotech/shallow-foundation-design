@@ -619,6 +619,8 @@
         <div class="form-group"><label>Ultimate Passive Resistance P (kN):</label><span id="res_sliding_passive" class="result-val">-</span></div>
         <div class="form-group" id="sliding-adhesion-factor-row" style="display:none;"><label for="slidingAdhesionAlpha">User-defined interface adhesion factor α (-):</label><input id="slidingAdhesionAlpha" type="number" min="0" max="1" step="0.01" value="1.00" oninput="calculate()" style="width:110px;"></div>
         <div class="form-group"><label id="sliding-interface-result-label">Design interface friction δ (°):</label><span id="res_design_interface" class="result-val">-</span></div>
+        <div id="sliding-interface-cohesion-row" class="form-group"><label>Design interface cohesion c<sub>a</sub>′ (kPa):</label><span id="res_sliding_interface_cohesion" class="result-val">-</span></div>
+        <div id="sliding-ignore-cohesion-row" class="form-group"><label for="ignoreSlidingCohesion">Ignore interface cohesion</label><input id="ignoreSlidingCohesion" type="checkbox" checked onchange="calculate()" style="width:auto;"></div>
         <div class="form-group"><label>Effective Area A′ (m²):</label><span id="res_sliding_effective_area" class="result-val">-</span></div>
         <div class="form-group"><label>Ultimate Base Sliding Resistance S (kN):</label><span id="res_sliding_base_ultimate" class="result-val">-</span></div>
         <div class="form-group"><label id="sliding-design-result-label">Design Sliding Resistance φ<sub>sl</sub>S + φ<sub>pp</sub>P (kN):</label><span id="res_sliding_resistance" class="result-val">-</span></div>
@@ -757,7 +759,8 @@
       document.getElementById('considerPermanentDisplacement'),
       document.getElementById('rocking-building-drift'),
       document.getElementById('uls-pressure-distribution'),
-      document.getElementById('slidingAdhesionAlpha')
+      document.getElementById('slidingAdhesionAlpha'),
+      document.getElementById('ignoreSlidingCohesion')
     ].filter(Boolean);
     const loadCaseInputStates = {};
     let loadCaseStatesReady = false;
@@ -779,6 +782,8 @@
             const saved = state[el.id];
             el.value = typeof saved === 'object' && saved !== null ? saved.value : saved;
           }
+        } else if (el.id === 'ignoreSlidingCohesion') {
+          el.checked = true;
         } else if (el.id === 'uls-pressure-distribution') {
           el.value = 'rectangular';
         } else if (el.id === 'considerPermanentDisplacement') {
@@ -1072,7 +1077,8 @@
       const gamma = parseFloat(document.getElementById('gamma').value) || 18; 
       let phiDeg = nativePhiDeg;
       let c_prime = nativeStrength;
-      const deltaDeg = parseFloat(document.getElementById('delta').value) || 25; 
+      const deltaInput = parseFloat(document.getElementById('delta').value);
+      const deltaDeg = Number.isFinite(deltaInput) ? deltaInput : 25; 
       const staticVstar = parseFloat(document.getElementById('V_star').value);
       const activeAxial = activeLoadCase === 'sls1' ? parseFloat(document.getElementById('V_sls1').value)
         : activeLoadCase === 'sls2' ? parseFloat(document.getElementById('V_sls2').value)
@@ -1296,9 +1302,16 @@
       const baseInterfaceAngle = hardfillEnabled ? hardfillR * hardfillStrength : deltaDeg;
       const slidingAlphaInput = Number(document.getElementById('slidingAdhesionAlpha').value);
       const slidingAdhesionFactor = Number.isFinite(slidingAlphaInput) ? Math.max(0, Math.min(1, slidingAlphaInput)) : 1;
+      const ignoreSlidingCohesion = document.getElementById('ignoreSlidingCohesion').checked;
+      const inputInterfaceCohesion = Math.max(0, hardfillEnabled ? hardfillCohesion : (caseGround ? Number(caseGround.base.c) || 0 : nativeStrength));
+      const interfaceCohesion = ignoreSlidingCohesion ? 0 : inputInterfaceCohesion;
+      document.getElementById('res_sliding_interface_cohesion').innerText = inputInterfaceCohesion.toFixed(2);
+      document.getElementById('res_sliding_interface_cohesion').title = ignoreSlidingCohesion ? 'Ignored in sliding resistance calculation' : 'Included in sliding resistance calculation';
+      document.getElementById('sliding-interface-cohesion-row').style.display = undrained ? 'none' : 'flex';
+      document.getElementById('sliding-ignore-cohesion-row').style.display = undrained ? 'none' : 'flex';
       const baseSlidingResistanceRaw = undrained
         ? slidingAdhesionFactor * Math.max(0, c_prime) * A_prime
-        : Math.max(0, c_prime) * A_prime + Math.max(0, V_star) * Math.tan(Math.max(0, baseInterfaceAngle) * Math.PI / 180);
+        : interfaceCohesion * A_prime + Math.max(0, V_star) * Math.tan(Math.max(0, baseInterfaceAngle) * Math.PI / 180);
       const baseSlidingResistance = Phi_S * baseSlidingResistanceRaw;
 
       // Passive resistance mobilises native soil over the embedment depth Df (ground level to footing base).
