@@ -254,12 +254,13 @@
   <!-- Print Control Bar --> 
   <div class="card no-print" style="text-align: center;"> 
     <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+      <button id="quick-save" onclick="quickSaveProject()" style="background:#dc2626;color:white;padding:12px 20px;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:1rem;">💾 Save</button>
       <button onclick="saveInputFile()" style="background-color:#0b5ed7; color:white; padding:12px 20px; font-weight:bold; border:none; border-radius:4px; cursor:pointer; font-size:1rem;">💾 Save Input File As…</button>
       <button onclick="document.getElementById('input-file-loader').click()" style="background-color:#6c757d; color:white; padding:12px 20px; font-weight:bold; border:none; border-radius:4px; cursor:pointer; font-size:1rem;">📂 Reload Input File</button>
       <button onclick="printAllLoadCases()" style="background-color: #198754; color: white; padding: 12px 20px; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">🖨️ Print Calculations / Save to PDF</button>
     </div>
     <input type="file" id="input-file-loader" accept=".json,application/json" style="display:none" onchange="loadInputFile(event)">
-    <p style="margin:10px 0 0; color:#64748b; font-size:0.85rem;">Choose a file name and save location when supported by your browser. Reload the JSON file later, including all four load cases.</p>
+    <p style="margin:10px 0 0; color:#64748b; font-size:0.85rem;">Save updates the current JSON file after the first native Save As. Red indicates unsaved changes; green indicates saved inputs. Browsers without native file access use downloads instead. After reloading a JSON file, choose its location again on the first Save.</p>
   </div> 
 
   <!-- Main Title --> 
@@ -567,7 +568,7 @@
         <div class="form-group" id="res-effective-cohesion-row"><label>Design Effective cohesion c′ (kPa):</label><span id="res_c_effective" class="result-val">-</span></div>
         <div class="form-group" id="res-effective-su-row"><label>Design Undrained Shear Strength Su (kPa):</label><span id="res_su_effective" class="result-val">-</span></div>
         <div class="form-group"><label>Design Surcharge Term q' (kPa):</label><span id="res_q_prime" class="result-val">-</span></div> 
-        <h3>2.1 Overturning</h3> 
+        <h3>3.1 Overturning</h3> 
         <div class="form-group"><label>Distance of Load Reaction (R) from edge (m):</label><span id="R" class="result-val">-</span></div> 
         <div class="form-group"><label>Kern limit from foundation edge, B/6 (m):</label><span id="BR" class="result-val">-</span></div> 
         <div class="form-group"><label>Design Compliance:</label><span id="C_Ov" class="result-val">-</span></div>
@@ -578,7 +579,7 @@
         <p id="rocking-drift-note" style="display:none; margin:8px 0 0; padding:9px 11px; background:#fff7ed; border-left:3px solid #d97706; color:#7c2d12; font-size:0.88rem;">For rocking foundation design, the structural engineer is to verify building drift in accordance with TS1170.5 (2025). For rocking foundation design detail see Appendix B.</p> 
       </div> 
       <div> 
-        <h3 id="bearing-capacity-heading">2.2 Bearing Capacity</h3>
+        <h3 id="bearing-capacity-heading">3.2 Bearing Capacity</h3>
         <div id="rocking-moment-capacity" style="display:none">
           <h4>A. Moment Capacity</h4>
           <div class="form-group"><label>Foundation Moment Demand M<sub>f</sub> (kNm):</label><span id="rocking-mf" class="result-val">-</span></div>
@@ -605,7 +606,12 @@
           <div style="font-size:0.8rem;color:#475569;">Idealised maximum contact pressure; not the conventional effective-area average. Double-triangular option follows the supplied separable pressure assumption.</div>
         </div>
         <div class="form-group"><label id="bearing-pressure-label">ULS Bearing Pressure q<sub>d</sub> (kPa):</label><span id="res_applied" class="result-val">-</span></div> 
+        <div class="form-group"><label for="ignoreBearingInclination">Ignore load inclination factors (FHWA, 2002)</label><input id="ignoreBearingInclination" type="checkbox" onchange="calculate()" style="width:auto;"></div>
+        <p style="font-size:0.82rem;color:#64748b;margin:2px 0 8px;">FHWA (2002), GEC No. 6 – Shallow Foundations, Section 5.2.3.7, p. 61. <a href="https://www.fhwa.dot.gov/engineering/geotech/pubs/010943.pdf#page=68" target="_blank" rel="noopener">Reference</a>. <strong id="bearing-inclination-status">Inclination factors: calculated.</strong></p>
+        <p id="bearing-inclination-note" style="display:none;font-size:0.82rem;color:#92400e;">Alternative FHWA assessment: i<sub>c</sub> = i<sub>q</sub> = i<sub>γ</sub> = 1.00. Independent sliding verification and designer justification required; not the default B1/VM2 assessment.</p>
+        <div id="critical-inclination-row" class="form-group" style="display:none;"><label for="useCriticalInclination">Use critical sliding load H<sub>crit</sub> for inclination factors</label><input id="useCriticalInclination" type="checkbox" onchange="calculate()" style="width:auto;"></div>
         <div class="form-group"><label>Ultimate Bearing Capacity q* (kPa):</label><span id="res_qu_ultimate" class="result-val">-</span></div>
+        <p id="critical-inclination-note" style="display:none;font-size:0.82rem;color:#92400e;margin:2px 0 8px;"></p>
         <div class="form-group"><label>Design Bearing Capacity q<sub>dbs</sub> (kPa):</label><span id="res_qu" class="result-val">-</span></div> 
         <div class="form-group"><label>Design Compliance:</label><span id="C_Bu" class="result-val">-</span></div>
         <p style="font-size:0.82rem; color:#64748b; margin:2px 0 10px 0;">* q<sub>dbs</sub> &gt; q<sub>d</sub></p> 
@@ -614,7 +620,7 @@
         <div class="form-group sls-result-row"><label>Design Compliance:</label><span id="C_Bs" class="result-val">-</span></div>
         <div class="sls-result-row" style="font-size:0.82rem; color:#64748b; margin:2px 0 10px 0;"><span style="display:inline-block;">* q<sub style="vertical-align:sub; font-size:0.75em;">ds</sub> &gt; q<sub style="vertical-align:sub; font-size:0.75em;">s</sub></span></div> 
         </div>
-        <h3>2.3 Sliding Resistance</h3>
+        <h3>3.3 Sliding Resistance</h3>
         <div class="form-group"><label id="sliding-load-label">ULS Sliding Load, H (kN):</label><span id="res_sliding_load" class="result-val">-</span></div>
         <div class="form-group"><label>Ultimate Passive Resistance P (kN):</label><span id="res_sliding_passive" class="result-val">-</span></div>
         <div class="form-group" id="sliding-adhesion-factor-row" style="display:none;"><label for="slidingAdhesionAlpha">User-defined interface adhesion factor α (-):</label><input id="slidingAdhesionAlpha" type="number" min="0" max="1" step="0.01" value="1.00" oninput="calculate()" style="width:110px;"></div>
@@ -760,7 +766,9 @@
       document.getElementById('rocking-building-drift'),
       document.getElementById('uls-pressure-distribution'),
       document.getElementById('slidingAdhesionAlpha'),
-      document.getElementById('ignoreSlidingCohesion')
+      document.getElementById('ignoreSlidingCohesion'),
+      document.getElementById('ignoreBearingInclination'),
+      document.getElementById('useCriticalInclination')
     ].filter(Boolean);
     const loadCaseInputStates = {};
     let loadCaseStatesReady = false;
@@ -782,6 +790,8 @@
             const saved = state[el.id];
             el.value = typeof saved === 'object' && saved !== null ? saved.value : saved;
           }
+        } else if (el.id === 'ignoreBearingInclination' || el.id === 'useCriticalInclination') {
+          el.checked = false;
         } else if (el.id === 'ignoreSlidingCohesion') {
           el.checked = true;
         } else if (el.id === 'uls-pressure-distribution') {
@@ -796,7 +806,10 @@
     }
 
     // Export/import project metadata and independent inputs for all four load cases.
-    async function saveInputFile() {
+    let projectFileHandle = null;
+    let savedProjectSignature = null;
+    let saveBusy = false;
+    function projectPayload() {
       loadCaseInputStates[activeLoadCase] = captureDesignInputs();
       const metadata = {};
       ['project_name', 'company_name', 'client_name', 'project_location', 'structure_type', 'load_case', 'done_by', 'checked_by'].forEach(id => {
@@ -812,6 +825,39 @@
         groundModel: {fields: captureGroundFields(), mode: document.getElementById('layerMode').value, layers: groundLayers},
         loadCases: loadCaseInputStates
       };
+      return payload;
+    }
+    function projectSignature(payload) {
+      const {savedAt, activeLoadCase, ...content} = payload;
+      return JSON.stringify(content);
+    }
+    function refreshSaveStatus() {
+      const button = document.getElementById('quick-save');
+      if (!button || !loadCaseStatesReady) return;
+      const clean = savedProjectSignature !== null && projectSignature(projectPayload()) === savedProjectSignature;
+      button.style.backgroundColor = clean ? '#198754' : '#dc2626';
+      button.textContent = clean ? '💾 Save (Saved)' : '💾 Save';
+      button.title = clean ? 'All project inputs saved' : 'Unsaved project changes';
+    }
+    async function quickSaveProject() {
+      if (saveBusy) return;
+      if (!projectFileHandle) return saveInputFile();
+      saveBusy = true;
+      try {
+        const payload = projectPayload();
+        const signature = projectSignature(payload);
+        const writable = await projectFileHandle.createWritable();
+        await writable.write(new Blob([JSON.stringify(payload,null,2)], {type:'application/json'}));
+        await writable.close();
+        savedProjectSignature = signature;
+      } catch(error) { alert('Unable to save the project. Use Save Input File As… to choose a new location. '+error.message); }
+      finally { saveBusy = false; refreshSaveStatus(); }
+    }
+    async function saveInputFile() {
+      if (saveBusy) return;
+      const payload = projectPayload();
+      const signature = projectSignature(payload);
+      const metadata = payload.metadata;
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const project = (metadata.project_name || 'foundation-design').trim().replace(/[^a-z0-9_-]+/gi, '_').replace(/^_+|_+$/g, '') || 'foundation-design';
       const suggestedName = project + '_inputs.json';
@@ -825,6 +871,9 @@
           const writable = await handle.createWritable();
           await writable.write(blob);
           await writable.close();
+          projectFileHandle = handle;
+          savedProjectSignature = signature;
+          refreshSaveStatus();
           return;
         } catch (error) {
           if (error && error.name === 'AbortError') return; // User cancelled.
@@ -845,6 +894,10 @@
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      projectFileHandle = null;
+      // Download completion cannot be confirmed by the browser. Keep status unsaved.
+      savedProjectSignature = null;
+      refreshSaveStatus();
     }
 
     function loadInputFile(event) {
@@ -879,6 +932,9 @@
           loadCaseStatesReady = true;
           selectLoadCase('static');
           calculate();
+          projectFileHandle = null;
+          savedProjectSignature = projectSignature(projectPayload());
+          refreshSaveStatus();
           alert('Input file loaded successfully. All saved load cases and project details have been restored. The Static ULS/SLS tab is now active.');
         } catch (error) {
           alert('Unable to load this input file. Please select a valid JSON file saved by this calculator.\n\n' + error.message);
@@ -1385,9 +1441,20 @@
       let ic = 1.0, iq = 1.0, igamma = 1.0; 
       const cotPhi = 1 / Math.tan(phiRad); 
       updateDisplacementPlot(showDisplacementResults, yieldRatio, Number(document.getElementById('earthquakeMw').value), Number(document.getElementById('displacementProbability').value), Number(document.getElementById('Set').value));
-      // Bearing-capacity inclination factors always use the full applied horizontal load.
+      // Default bearing-capacity inclination factors use the full applied horizontal load; optional FHWA override below.
       // Selecting permanent-displacement design does not cap H* at sliding resistance.
-      const inclinationHorizontalLoad = Math.abs(H_star);
+      const criticalH = baseSlidingResistanceRaw;
+      // Alternative screening only: use unfactored interface resistance, not design SRF.
+      const criticalEligible = displacementSelected && seismicSlidingFailure && !undrained && !considerPassive && V_star > 0 && A_prime > 0 && Number.isFinite(criticalH) && criticalH > 0 && slidingLoad > criticalH;
+      const criticalBox = document.getElementById('useCriticalInclination');
+      const fhwaSelected = document.getElementById('ignoreBearingInclination').checked;
+      document.getElementById('critical-inclination-row').style.display = criticalEligible && !fhwaSelected ? 'flex' : 'none';
+      if (!criticalEligible || fhwaSelected) criticalBox.checked = false;
+      const useCritical = criticalEligible && !fhwaSelected && criticalBox.checked;
+      const inclinationHorizontalLoad = useCritical ? criticalH : Math.abs(H_star);
+      const criticalNote = document.getElementById('critical-inclination-note');
+      criticalNote.style.display = useCritical ? 'block' : 'none';
+      criticalNote.textContent = useCritical ? `Hcrit = ${criticalH.toFixed(2)} kN (unfactored base sliding resistance) used to assess inclination factors instead of full H = ${slidingLoad.toFixed(2)} kN. Alternative shear-transfer screening, not standard B1/VM2 verification. Permanent sliding displacement and combined stability require separate verification.` : '';
       const denominator = V_star + (A_prime * c_prime * cotPhi); 
       
       if (phiDeg !== 0 && denominator > 0) { 
@@ -1399,6 +1466,10 @@
         if (ic < 0) ic = 0; 
       } 
 
+      const ignoreBearingInclination = document.getElementById('ignoreBearingInclination').checked;
+      if (ignoreBearingInclination) { ic = 1; iq = 1; igamma = 1; }
+      document.getElementById('bearing-inclination-status').textContent = ignoreBearingInclination ? 'Inclination factors: ignored (1.00).' : useCritical ? 'Inclination factors: based on Hcrit.' : 'Inclination factors: calculated.';
+      document.getElementById('bearing-inclination-note').style.display = ignoreBearingInclination ? 'block' : 'none';
       let gc = 1.0, gq = 1.0, ggamma = 1.0; 
       if (omegaDeg > 0 && De < (2 * B)) { 
         const geomReduction = 1 - (De / (2 * B)); 
@@ -1517,7 +1588,7 @@
       // Solve V* = qdbs(a) * a * L. The resistance-derived a differs from B'.
       const rockingPanel = document.getElementById('rocking-moment-capacity');
       document.getElementById('bearing-capacity-heading').textContent = rockingFoundationDesign
-        ? '2.2 Rocking Foundation Capacity' : '2.2 Bearing Capacity';
+        ? '3.2 Rocking Foundation Capacity' : '3.2 Bearing Capacity';
       rockingPanel.style.display = rockingFoundationDesign ? 'block' : 'none';
       const driftInput = document.getElementById('rocking-building-drift');
       const driftResult = document.getElementById('rocking-drift-compliance');
@@ -2633,5 +2704,11 @@ function printAllLoadCases() {
   body.combined-print-mode .combined-workflow img {display:block !important;visibility:visible !important;opacity:1 !important;max-width:100% !important;width:100% !important;height:auto !important;max-height:none !important;object-fit:contain !important;}
 }
 </style>
+<script>
+window.addEventListener('load', () => {
+  refreshSaveStatus();
+  setInterval(refreshSaveStatus, 350);
+});
+</script>
 </body> 
 </html>
