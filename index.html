@@ -251,20 +251,20 @@
 </head> 
 <body> 
 
-  <!-- Print Control Bar --> 
-  <div class="card no-print" style="text-align: center;"> 
-    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
-      <button id="quick-save" onclick="quickSaveProject()" style="background:#dc2626;color:white;padding:12px 20px;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:1rem;">💾 Save</button>
-      <button onclick="saveInputFile()" style="background-color:#0b5ed7; color:white; padding:12px 20px; font-weight:bold; border:none; border-radius:4px; cursor:pointer; font-size:1rem;">💾 Save Input File As…</button>
-      <button onclick="document.getElementById('input-file-loader').click()" style="background-color:#6c757d; color:white; padding:12px 20px; font-weight:bold; border:none; border-radius:4px; cursor:pointer; font-size:1rem;">📂 Reload Input File</button>
-      <button onclick="printAllLoadCases()" style="background-color: #198754; color: white; padding: 12px 20px; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">🖨️ Print Calculations / Save to PDF</button>
+  <header class="portal-header" style="background:#13394f;color:white;border-radius:4px;padding:16px 18px;margin-bottom:20px;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <h1 style="color:white;border:0;padding:0;margin:0;font-size:1.45rem;line-height:1.3;">Shallow Foundation Design (NZBC B1/VM2)</h1>
+      <div class="no-print" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;margin-left:auto;">
+        <button id="quick-save" onclick="quickSaveProject()" style="background:#dc2626;color:white;padding:6px 10px;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:0.78rem;">💾 Save</button>
+        <button onclick="saveInputFile()" style="background-color:#0b5ed7; color:white; padding:6px 10px; font-weight:bold; border:none; border-radius:4px; cursor:pointer; font-size:0.78rem;">💾 Save As</button>
+        <button onclick="document.getElementById('input-file-loader').click()" style="background-color:#6c757d; color:white; padding:6px 10px; font-weight:bold; border:none; border-radius:4px; cursor:pointer; font-size:0.78rem;">📂 Reload</button>
+        <button onclick="printAllLoadCases()" style="background-color: #198754; color: white; padding:6px 10px; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; font-size:0.78rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">🖨️ Print / PDF</button>
+      </div>
     </div>
+    <div style="font-size:0.82rem;color:#e2e8f0;margin-top:5px;">Static and Seismic SLS and ULS · Bearing capacity · Sliding · Seismic rocking · Permanent lateral displacement assessment</div>
     <input type="file" id="input-file-loader" accept=".json,application/json" style="display:none" onchange="loadInputFile(event)">
-    <p style="margin:10px 0 0; color:#64748b; font-size:0.85rem;">Save updates the current JSON file after the first native Save As. Red indicates unsaved changes; green indicates saved inputs. Browsers without native file access use downloads instead. After reloading a JSON file, choose its location again on the first Save.</p>
-  </div> 
-
-  <!-- Main Title --> 
-  <h1 style="margin-top: 10px; margin-bottom: 20px;">Shallow Foundation Design (NZBC B1/VM2)</h1> 
+  </header>
+  <style>@media print {.portal-header{background:transparent!important;color:#1a252f!important;padding:0!important;border-radius:0!important}.portal-header h1,.portal-header > div{color:#1a252f!important}}</style>
 
   <!-- Metadata Container --> 
 
@@ -353,9 +353,11 @@
         <div class="form-group seismic-load-row" id="seismic-uls-load-row" style="display:none"><label>Structure weight Ws (kN):</label><input type="number" id="V_seismic_uls" value="1200" step="50" oninput="calculate()"></div>
         <div class="form-group"><label>Vertical Load Application X (m) — from left B edge:</label><input type="number" id="vertical_load_x" step="0.01" min="0" placeholder="Default B/2" oninput="calculate()"></div>
         <div class="form-group"><label>Vertical Load Application Y (m) — from near L edge:</label><input type="number" id="vertical_load_y" step="0.01" min="0" placeholder="Default L/2" oninput="calculate()"></div>
+        <div class="form-group"><label for="offsetTotalVertical">Apply total vertical load V (including footing self-weight) at X and Y</label><input type="checkbox" id="offsetTotalVertical" onchange="calculate()"></div>
         <div class="form-group horizontal-moment-row" id="h-load-row"><label>Lateral load H* (kN):</label><input type="number" id="H_star" value="0" step="10" oninput="calculate()"></div>
         <div class="form-group horizontal-moment-row" id="mx-load-row"><label>Moment Mx* (kNm):</label><input type="number" id="Mx_star" value="0" step="10" oninput="calculate()"></div>
         <div class="form-group horizontal-moment-row" id="my-load-row"><label>Moment My* (kNm):</label><input type="number" id="My_star" value="0" step="10" oninput="calculate()"></div> 
+        <div class="form-group"><label for="momentIncludesOffset">Reported moment already includes vertical load eccentricity moment</label><input type="checkbox" id="momentIncludesOffset" onchange="calculate()"></div>
         <div class="form-group"><label>SRF (ɸbc) - Bearing:</label><input type="number" id="Phi_B" value="1" step="0.1" oninput="calculate()"></div> 
         <div class="form-group"><label>SRF (ɸsl) - Sliding:</label><input type="number" id="Phi_S" value="1" step="0.1" oninput="calculate()"></div> 
         <div class="form-group"><label>SRF (ɸpp) - Passive:</label><input type="number" id="Phi_EP" value="1" step="0.1" oninput="calculate()"></div> 
@@ -375,7 +377,7 @@
       </div>
       <p style="margin:4px 0 0; font-size:0.82rem; color:#64748b;">The base interface value is calculated from the hardfill strength and interface reduction factor. Confirm the adopted parameters and applicability for the project.</p>
     </div>
-    <p style="margin:8px 0; font-size:0.88rem; color:#52606d;">Vertical load position defaults to X = B/2 and Y = L/2 when left blank. For rectangular foundations, both positive and negative moment directions are assessed and the minimum effective dimensions are adopted. Enter X and Y for the combined structure-load resultant (excluding separately calculated footing self-weight). Entered structure weights exclude footing self-weight Wc. Design axial loads include Wc. For ULS, the footing weight is multiplied by the dead-load factor Φ; for SLS, Wc remains unfactored.</p>
+    <p style="margin:8px 0; font-size:0.88rem; color:#52606d;">Vertical load position defaults to X = B/2 and Y = L/2 when left blank. For rectangular foundations, both positive and negative moment directions are assessed and the minimum effective dimensions are adopted. Unchecked: X and Y apply to structure weight Ws only; footing self-weight acts centrally. Checked: X and Y apply to the total vertical resultant V, including footing self-weight. Do not include the same vertical eccentricity moment again in Mx or My. Entered structure weights exclude footing self-weight Wc. Design axial loads include Wc. For ULS, the footing weight is multiplied by the dead-load factor Φ; for SLS, Wc remains unfactored.</p>
   </div>
 
   <!-- Foundation Sketch --> 
@@ -790,7 +792,7 @@
             const saved = state[el.id];
             el.value = typeof saved === 'object' && saved !== null ? saved.value : saved;
           }
-        } else if (el.id === 'ignoreBearingInclination' || el.id === 'useCriticalInclination') {
+        } else if (el.id === 'ignoreBearingInclination' || el.id === 'useCriticalInclination' || el.id === 'offsetTotalVertical' || el.id === 'momentIncludesOffset') {
           el.checked = false;
         } else if (el.id === 'ignoreSlidingCohesion') {
           el.checked = true;
@@ -1185,8 +1187,10 @@
       const loadX = rawX === '' ? B / 2 : Number(rawX);
       const loadY = rawY === '' ? L / 2 : Number(rawY);
       const safeVForEccentricity = Math.max(Math.abs(V_star), 1e-9);
-      const xBase = (Ws * loadX + Wc_design * B / 2) / safeVForEccentricity;
-      const yBase = (Ws * loadY + Wc_design * L / 2) / safeVForEccentricity;
+      const offsetTotalVertical = document.getElementById("offsetTotalVertical").checked;
+      const momentIncludesOffset = document.getElementById("momentIncludesOffset").checked;
+      const xBase = momentIncludesOffset ? B / 2 : offsetTotalVertical ? loadX : (Ws * loadX + Wc_design * B / 2) / safeVForEccentricity;
+      const yBase = momentIncludesOffset ? L / 2 : offsetTotalVertical ? loadY : (Ws * loadY + Wc_design * L / 2) / safeVForEccentricity;
       // Portal convention: Mx displaces resultant along B; My along L.
       const xPlus = xBase + Math.abs(Mx_star) / safeVForEccentricity;
       const xMinus = xBase - Math.abs(Mx_star) / safeVForEccentricity;
@@ -1568,8 +1572,8 @@
       if (activeLoadCase === 'static' && pressureChoice === 'triangular') {
         const Wss = Number.isFinite(staticV) ? staticV : 0;
         const Vsls = Wss + Wc;
-        const xs = Vsls > 0 ? (Wss * loadX + Wc * B / 2) / Vsls : NaN;
-        const ys = Vsls > 0 ? (Wss * loadY + Wc * L / 2) / Vsls : NaN;
+        const xs = Vsls > 0 ? (momentIncludesOffset ? B / 2 : offsetTotalVertical ? loadX : (Wss * loadX + Wc * B / 2) / Vsls) : NaN;
+        const ys = Vsls > 0 ? (momentIncludesOffset ? L / 2 : offsetTotalVertical ? loadY : (Wss * loadY + Wc * L / 2) / Vsls) : NaN;
         const exs = Math.max(Math.abs(xs + Math.abs(Mx_star)/Vsls - B/2),
                              Math.abs(xs - Math.abs(Mx_star)/Vsls - B/2));
         const eys = Math.max(Math.abs(ys + Math.abs(My_star)/Vsls - L/2),
@@ -1747,7 +1751,7 @@
       // --- LIVE FIRST SKETCH: footing width B and effective pressure width B′ scale independently ---
       document.getElementById('sketchB').textContent = `B = ${B.toFixed(2)} m`;
       document.getElementById('sketchH').textContent = `H* = ${H_star.toFixed(0)} kN`;
-      document.getElementById('sketchM').textContent = `Mx* = ${Mx_star.toFixed(0)} kNm`;
+      document.getElementById('sketchM').textContent = `Mx* = ${Mx_star.toFixed(0)} kNm${momentIncludesOffset ? " (base centre)" : ""}`;
       const mainGroundY = 62;
       const mainDfPx = Math.max(0, Math.min(75, Df * 25));
       const inputT = Math.max(0, parseFloat(document.getElementById('t').value) || 0);
@@ -1801,7 +1805,7 @@
       document.getElementById('main-v-arrow').setAttribute('y1', 19);
       document.getElementById('main-v-arrow').setAttribute('y2', Math.max(26,mainTopY-7));
       const mainVLabel = document.getElementById('main-v-label');
-      mainVLabel.textContent = `V* = ${V_star.toFixed(0)} kN`;
+      mainVLabel.textContent = offsetTotalVertical ? `V* = ${V_star.toFixed(0)} kN` : `Ws = ${Ws.toFixed(0)} kN`;
       mainVLabel.setAttribute('x', mainLoadPx + 13);
       mainVLabel.setAttribute('y', 42);
       document.getElementById('sketchM').setAttribute('x', mainLoadPx);
@@ -2016,7 +2020,7 @@
       document.getElementById('fc-v-arrow').setAttribute('x1',fcLoadPx); document.getElementById('fc-v-arrow').setAttribute('x2',fcLoadPx);
       document.getElementById('fc-v-arrow').setAttribute('y1',38); document.getElementById('fc-v-arrow').setAttribute('y2',Math.max(48,topY-6));
       document.getElementById('fc-v-label').setAttribute('x',fcLoadPx+12); document.getElementById('fc-v-label').setAttribute('y',Math.max(45,topY-14));
-      document.getElementById('fc-v-label').textContent=`V* = ${V_star.toFixed(0)} kN`;
+      document.getElementById('fc-v-label').textContent=offsetTotalVertical ? `V* = ${V_star.toFixed(0)} kN` : `Ws = ${Ws.toFixed(0)} kN`;
       // Orange lateral load arrow meets the left edge of the footing.
       const hY = topY + Math.max(3,(baseY-topY)/2);
       document.getElementById('fc-h-arrow').setAttribute('x1',Math.max(8,fullLeftX-62)); document.getElementById('fc-h-arrow').setAttribute('x2',fullLeftX-3);
@@ -2027,7 +2031,7 @@
         ? `M${fcLoadPx-28} 38 C${fcLoadPx-28} 16 ${fcLoadPx+28} 16 ${fcLoadPx+28} 38`
         : `M${fcLoadPx+28} 38 C${fcLoadPx+28} 16 ${fcLoadPx-28} 16 ${fcLoadPx-28} 38`);
       document.getElementById('fc-m-label').setAttribute('x',fcLoadPx); document.getElementById('fc-m-label').setAttribute('y',12); document.getElementById('fc-m-label').setAttribute('text-anchor','middle');
-      document.getElementById('fc-m-label').textContent=`Mx* = ${Mx_star.toFixed(0)} kNm`;
+      document.getElementById('fc-m-label').textContent=`Mx* = ${Mx_star.toFixed(0)} kNm${momentIncludesOffset ? " (base centre)" : ""}`;
       // Slope geometry: distance De starts at the footing's right edge; angle arc follows omega.
       const fcSlopeGap = Math.max(12, Math.min(110, De * 28));
       const slopeStartX = Math.max(fullRightX + 12, Math.min(650, fullRightX + fcSlopeGap));
