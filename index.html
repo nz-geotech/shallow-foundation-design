@@ -428,12 +428,12 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
         <div class="form-group" id="E-row"><label>Young's Modulus E (MPa):</label><input type="number" id="E" value="0" step="1" oninput="calculate()"></div> 
         <div class="form-group" id="v-row"><label>Poisson's ratio v (-):</label><input type="number" id="v" value="0" step="1" oninput="calculate()"></div> 
         <div class="form-group" id="base-friction-standard-row"><label id="base-friction-label">Base friction δ (°):</label><input type="number" id="delta" value="25" step="1" oninput="calculate()"></div> 
-        <div class="form-group" id="static-uls-load-row"><label>Factored Structure weight Ws (kN):</label><input type="number" id="V_star" value="1200" step="50" oninput="calculate()"></div>
-        <div class="form-group" id="dead-load-factor-row"><label>Load Factor Φ - Dead Load (-):</label><input type="number" id="dead_load_factor" value="1.0" min="0" step="0.05" oninput="calculate()"></div> 
-        <div class="form-group" id="static-sls-load-row"><label>Unfactored Structure weight Wss (kN):</label><input type="number" id="V" value="1200" step="50" oninput="calculate()"></div>
-        <div class="form-group seismic-load-row" id="sls1-load-row" style="display:none"><label>Structure weight Ws (kN):</label><input type="number" id="V_sls1" value="1200" step="50" oninput="calculate()"></div>
-        <div class="form-group seismic-load-row" id="sls2-load-row" style="display:none"><label>Structure weight Ws (kN):</label><input type="number" id="V_sls2" value="1200" step="50" oninput="calculate()"></div>
-        <div class="form-group seismic-load-row" id="seismic-uls-load-row" style="display:none"><label>Structure weight Ws (kN):</label><input type="number" id="V_seismic_uls" value="1200" step="50" oninput="calculate()"></div>
+        <div class="form-group" id="static-sls-load-row"><label>Unfactored Structure Load, Vss (kN):<small style="display:block;color:#64748b;font-size:0.78em;font-weight:400;">(For SLS calculation)</small></label><input type="number" id="V" value="1200" step="50" oninput="calculate()"></div>
+        <div class="form-group" id="static-uls-load-row"><label>Factored Structure Load, Vs (kN):<small style="display:block;color:#64748b;font-size:0.78em;font-weight:400;">(For ULS calculation)</small></label><input type="number" id="V_star" value="1200" step="50" oninput="calculate()"></div>
+        <div class="form-group seismic-load-row" id="sls1-load-row" style="display:none"><label>Unfactored Structure Load, Vss (kN):<small style="display:block;color:#64748b;font-size:0.78em;font-weight:400;">(For SLS calculation)</small></label><input type="number" id="V_sls1" value="1200" step="50" oninput="calculate()"></div>
+        <div class="form-group seismic-load-row" id="sls2-load-row" style="display:none"><label>Unfactored Structure Load, Vss (kN):<small style="display:block;color:#64748b;font-size:0.78em;font-weight:400;">(For SLS calculation)</small></label><input type="number" id="V_sls2" value="1200" step="50" oninput="calculate()"></div>
+        <div class="form-group seismic-load-row" id="seismic-uls-load-row" style="display:none"><label>Factored Structure Load, Vs (kN):<small style="display:block;color:#64748b;font-size:0.78em;font-weight:400;">(For ULS calculation)</small></label><input type="number" id="V_seismic_uls" value="1200" step="50" oninput="calculate()"></div>
+        <div class="form-group" id="dead-load-factor-row"><label>Load Factor, Φ - Dead Load (-):</label><input type="number" id="dead_load_factor" value="1.0" min="0" step="0.05" oninput="calculate()"></div> 
         <div class="form-group"><label>Vertical Load Application X (m) — from left B edge:</label><input type="number" id="vertical_load_x" step="0.01" min="0" placeholder="Default B/2" oninput="calculate()"></div>
         <div class="form-group"><label>Vertical Load Application Y (m) — from near L edge:</label><input type="number" id="vertical_load_y" step="0.01" min="0" placeholder="Default L/2" oninput="calculate()"></div>
         <div class="form-group"><label for="offsetTotalVertical">Apply total vertical load V (including footing self-weight) at X and Y</label><input type="checkbox" id="offsetTotalVertical" onchange="calculate()"></div>
@@ -460,7 +460,7 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       </div>
       <p style="margin:4px 0 0; font-size:0.82rem; color:#64748b;">The base interface value is calculated from the hardfill strength and interface reduction factor. Confirm the adopted parameters and applicability for the project.</p>
     </div>
-    <p style="margin:8px 0; font-size:0.88rem; color:#52606d;">Vertical load position defaults to X = B/2 and Y = L/2 when left blank. For rectangular foundations, both positive and negative moment directions are assessed and the minimum effective dimensions are adopted. Unchecked: X and Y apply to structure weight Ws only; footing self-weight acts centrally. Checked: X and Y apply to the total vertical resultant V, including footing self-weight. Do not include the same vertical eccentricity moment again in Mx or My. Entered structure weights exclude footing self-weight Wc. Design axial loads include Wc. For ULS, the footing weight is multiplied by the dead-load factor Φ; for SLS, Wc remains unfactored.</p>
+    <p style="margin:8px 0; font-size:0.88rem; color:#52606d;">Vertical load position defaults to X = B/2 and Y = L/2 when left blank. For rectangular foundations, both positive and negative moment directions are assessed and the minimum effective dimensions are adopted. Unchecked: X and Y apply to structure load Vs or Vss only; footing self-weight acts centrally. Checked: X and Y apply to the total vertical resultant V, including footing self-weight. Do not include the same vertical eccentricity moment again in Mx or My. Entered structure loads exclude footing self-weight Wc. Design axial loads include Wc. For ULS, the footing weight is multiplied by the dead-load factor Φ; for SLS, Wc remains unfactored.</p>
   </div>
 
   <!-- Foundation Sketch --> 
@@ -513,7 +513,8 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       <path id="p-arr-3" fill="none" stroke="#dc3545" stroke-width="1.5" marker-end="url(#arrow-red)"/> 
       <path id="p-arr-4" fill="none" stroke="#dc3545" stroke-width="1.5" marker-end="url(#arrow-red)"/> 
       
-      <text id="sketch_qu_val" x="320" y="112" text-anchor="middle" font-size="11" fill="#dc3545" font-weight="bold">qu = - kPa</text> 
+      <text id="sketch_qu_val" x="320" y="112" text-anchor="middle" font-size="11" fill="#dc3545" font-weight="bold">qu = - kPa</text>
+      <text id="sketch_qmin_val" text-anchor="middle" font-size="11" fill="#dc3545" font-weight="bold" visibility="hidden"></text> 
 
       <text id="main-v-label" x="333" y="24" font-size="11" fill="#172536" font-weight="bold">V* = 1200 kN</text> 
       <text id="sketchH" x="110" y="38" font-size="11" fill="#d97706" font-weight="bold">H* = 100 kN</text> 
@@ -644,8 +645,8 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
         <div class="form-group"><label>Effective Length L' (m):</label><span id="res_L_prime" class="result-val">-</span></div>
         <div class="form-group"><label>Effective Area A' (m²):</label><span id="res_A_prime" class="result-val">-</span></div>
         <div class="form-group"><label>Self weight of footing Wc (kN):</label><span id="res_Ws" class="result-val">-</span></div>
-        <div class="form-group"><label>Design ULS Axial Load V* (kN):</label><span id="res_V_design" class="result-val">-</span></div>
-        <div class="form-group sls-result-row"><label>Design SLS Axial Load Vs* (kN):</label><span id="res_V_sls" class="result-val">-</span></div> 
+        <div class="form-group"><label id="design-axial-label">Design ULS Axial Load V* (kN):<small style="display:block;color:#64748b;font-size:0.78em;font-weight:400;">(Vs + ΦWc)</small></label><span id="res_V_design" class="result-val">-</span></div>
+        <div class="form-group sls-result-row"><label>Design SLS Axial Load Vs* (kN):<small style="display:block;color:#64748b;font-size:0.78em;font-weight:400;">(Vss + Wc)</small></label><span id="res_V_sls" class="result-val">-</span></div> 
         <div class="form-group"><label>Failure Cone Influence Depth Hw (m below base):</label><span id="res_Hw" class="result-val">-</span></div> 
         <div class="form-group"><label>Effective Concrete Unit Weight γc,eff (kN/m³):</label><span id="res_concrete_effective" class="result-val">-</span></div>
         <div class="form-group"><label>Design Effective Unit Weight γ' (kN/m³):</label><span id="res_gamma_prime" class="result-val">-</span></div>
@@ -681,14 +682,14 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
           <p style="font-size:0.82rem;color:#64748b;margin:2px 0 10px 0;">(*θ (%) &lt; θ<sub>lim</sub> (%))</p>
         </div>
         <div id="conventional-bearing-capacity"> 
-        <div class="form-group"><label for="uls-pressure-distribution">Bearing Contact Pressure Distribution:</label><select id="uls-pressure-distribution" onchange="calculate()" style="width:190px"><option value="rectangular">Rectangular (V*/A′)</option><option value="triangular">Triangular (maximum pressure)</option></select></div>
+        <div class="form-group"><label for="uls-pressure-distribution">Bearing Contact Pressure Distribution:</label><select id="uls-pressure-distribution" onchange="calculate()" style="width:235px;max-width:48%"><option value="rectangular">Equivalent uniform pressure (V/A′)</option><option value="triangular">Maximum contact pressure (automatic)</option></select></div>
         <div id="triangular-pressure-details" style="display:none; padding:8px 10px; background:#f0f9ff; border-left:3px solid #0284c7; font-size:0.85rem; margin-bottom:8px;">
           <div><strong>Pressure mechanism:</strong> <span id="triangular-pressure-mode">—</span></div>
           <div>Contact length along B, B<sub>c</sub> (m): <span id="triangular-contact-b">—</span></div>
           <div>Contact length along L, L<sub>c</sub> (m): <span id="triangular-contact-l">—</span></div>
-          <div id="triangular-pressure-equation"></div>
+          <div>q<sub>min</sub> (kPa): <span id="contact-pressure-min">—</span></div><div id="triangular-pressure-equation"></div><div id="static-sls-pressure-detail"></div>
           <div id="triangular-pressure-warning" style="color:#991b1b;font-weight:600;"></div>
-          <div style="font-size:0.8rem;color:#475569;">Idealised maximum contact pressure; not the conventional effective-area average. Double-triangular option follows the supplied separable pressure assumption.</div>
+
         </div>
         <div class="form-group"><label id="bearing-pressure-label">ULS Bearing Pressure q<sub>d</sub> (kPa):</label><span id="res_applied" class="result-val">-</span></div> 
         <div class="form-group"><label for="ignoreBearingInclination">Ignore load inclination factors (FHWA, 2002)</label><input id="ignoreBearingInclination" type="checkbox" onchange="calculate()" style="width:auto;"></div>
@@ -700,7 +701,7 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
         <div class="form-group"><label>Design Bearing Capacity q<sub>dbs</sub> (kPa):</label><span id="res_qu" class="result-val">-</span></div> 
         <div class="form-group"><label>Design Compliance:</label><span id="C_Bu" class="result-val">-</span></div>
         <p style="font-size:0.82rem; color:#64748b; margin:2px 0 10px 0;">* q<sub>dbs</sub> &gt; q<sub>d</sub></p> 
-        <div class="form-group sls-result-row"><label>SLS Bearing Pressure qs (kPa):</label><span id="q_SLS" class="result-val">-</span></div> 
+        <div class="form-group sls-result-row"><label for="q_SLS">SLS Bearing Pressure qs (kPa):</label><span id="q_SLS" class="result-val">-</span></div> 
         <div class="form-group sls-result-row"><label>Design Bearing Capacity qds (kPa):</label><span id="qds" class="result-val">-</span></div> 
         <div class="form-group sls-result-row"><label>Design Compliance:</label><span id="C_Bs" class="result-val">-</span></div>
         <div class="sls-result-row" style="font-size:0.82rem; color:#64748b; margin:2px 0 10px 0;"><span style="display:inline-block;">* q<sub style="vertical-align:sub; font-size:0.75em;">ds</sub> &gt; q<sub style="vertical-align:sub; font-size:0.75em;">s</sub></span></div> 
@@ -1192,6 +1193,123 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       lengthInput.style.cursor = isCircular ? 'not-allowed' : '';
     }
 
+
+    // Rigid-footing compression-only contact pressure. Normalized coordinates
+    // x,y in [-1,1]; polygon moments are integrated exactly over triangles.
+    // This is separate from the Meyerhof effective-area bearing resistance.
+    function foundationContactPressure(B,L,V,ex,ey,circular=false) {
+      const bad = warning => ({valid:false,warning,qmax:NaN,qmin:NaN,Bc:NaN,Lc:NaN});
+      if (![B,L,V,ex,ey].every(Number.isFinite)||B<=0||L<=0||V<=0||
+          Math.abs(ex)>=B/2||(!circular&&Math.abs(ey)>=L/2)||
+          (circular&&Math.hypot(ex,ey)>=B/2)) return bad('No finite compression-only equilibrium: check vertical load and resultant location.');
+      const x=2*ex/B,y=2*ey/L;
+      const eps=1e-10;
+      if(circular){
+        const r=B/2, e=Math.hypot(ex,ey)/r, avg=V/(Math.PI*r*r);
+        const sign=ex<0?-1:1;
+        if(e<=0.25){
+          const max=avg*(1+4*e),min=Math.max(0,avg*(1-4*e));
+          return {valid:true,qmax:max,qmin:min,Bc:B,Lc:B,mode:e<eps?'Uniform (circular)':'Linear full contact (circular)',equation:'qmax = V/(πr²) × (1 + 4e/r)',slice:[-1,1],sliceQ:sign>0?[min,max]:[max,min],radial:true};
+        }
+        // Radial compression segment: integrate normalized pressure and moment
+        // with x = 1 - (1-t)u² for smooth quadrature, solve its centroid by bisection.
+        function integrals(t){
+          const d=1-t,n=256;let f=0,m=0;
+          for(let i=0;i<=n;i++){
+            const u=i/n,z=1-d*u*u;
+            const j=4*d*u*u*Math.sqrt(Math.max(0,d*(2-d*u*u)))*(1-u*u);
+            const w=i===0||i===n?1:i%2===0?2:4;f+=w*j;m+=w*j*z;
+          }
+          return [f/(3*n),m/(3*n)];
+        }
+        let lo=-1,hi=1;
+        for(let i=0;i<55;i++){const t=(lo+hi)/2,[f,m]=integrals(t);if(m/f<e)lo=t;else hi=t;}
+        const t=(lo+hi)/2,[f,m]=integrals(t),qmax=V/(r*r*f);
+        if(!Number.isFinite(qmax)||Math.abs(m/f-e)>1e-7)return bad('Circular contact solution did not converge.');
+        return {valid:true,qmax,qmin:0,Bc:r*(1-t),Lc:2*r*Math.sqrt(Math.max(0,1-Math.max(t,0)**2)),mode:'Partial circular contact (radial section)',equation:'qmax from compression-segment equilibrium',slice:sign>0?[t,1]:[-1,-t],sliceQ:sign>0?[0,qmax]:[qmax,0],radial:true};
+      }
+      const avg=V/(B*L);
+      const corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
+      function clip(p){
+        const val=v=>p[0]+p[1]*v[0]+p[2]*v[1], out=[];
+        for(let i=0;i<4;i++){
+          const a=corners[i],b=corners[(i+1)%4],fa=val(a),fb=val(b);
+          if(fa>=0)out.push(a);
+          if((fa<0&&fb>0)||(fa>0&&fb<0)){const t=fa/(fa-fb);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);}
+        }
+        return out;
+      }
+      function moments(poly){
+        // Gram matrix ∫[1,x,y]ᵀ[1,x,y] dA over contact polygon.
+        let A=0,X=0,Y=0,XX=0,XY=0,YY=0;
+        for(let i=1;i+1<poly.length;i++){
+          const [u,v,w]=[poly[0],poly[i],poly[i+1]];
+          const a=Math.abs((v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0]))/2;
+          const sx=u[0]+v[0]+w[0],sy=u[1]+v[1]+w[1];
+          A+=a;X+=a*sx/3;Y+=a*sy/3;
+          XX+=a*(sx*sx+u[0]**2+v[0]**2+w[0]**2)/12;
+          YY+=a*(sy*sy+u[1]**2+v[1]**2+w[1]**2)/12;
+          XY+=a*(sx*sy+u[0]*u[1]+v[0]*v[1]+w[0]*w[1])/12;
+        }
+        return [[A,X,Y],[X,XX,XY],[Y,XY,YY]];
+      }
+      function solve3(G,r){
+        const a=G.map((row,i)=>[...row,r[i]]);
+        for(let i=0;i<3;i++){
+          let k=i;for(let j=i+1;j<3;j++)if(Math.abs(a[j][i])>Math.abs(a[k][i]))k=j;
+          [a[i],a[k]]=[a[k],a[i]];
+          if(Math.abs(a[i][i])<1e-25)return null;
+          const d=a[i][i];for(let j=i;j<4;j++)a[i][j]/=d;
+          for(let k=0;k<3;k++){if(k===i)continue;const d=a[k][i];for(let j=i;j<4;j++)a[k][j]-=d*a[i][j];}
+        }
+        return a.map(row=>row[3]);
+      }
+      // Pressure normalized by gross average; target dimensionless integrals.
+      let p=[1,3*x,3*y],mode,eq;
+      const uniaxial=Math.abs(x)<eps||Math.abs(y)<eps;
+      const bothZero=Math.abs(x)<eps&&Math.abs(y)<eps;
+      const full=3*(Math.abs(x)+Math.abs(y))<=1+eps;
+      if(full){
+        mode=bothZero?'Uniform (rectangular)':uniaxial?(3*Math.max(Math.abs(x),Math.abs(y))>=1-eps?'Triangular (full contact at kern)':'Trapezoidal (full contact)'):'Linear biaxial (full contact)';
+        eq='qmax = V/(BL) × (1 + 6|eB|/B + 6|eL|/L)';
+      }else if(uniaxial){
+        const alongB=Math.abs(x)>=Math.abs(y),e=alongB?x:y, c=3*(1-Math.abs(e))/2;
+        const peak=2/c, slope=peak/(2*c);
+        p=[peak-slope,alongB?Math.sign(e)*slope:0,alongB?0:Math.sign(e)*slope];
+        mode=alongB?'Triangular along B':'Triangular along L';
+        eq='qmax = 2V/(Bc × Lc)';
+      }else{
+        const target=[4,4*x,4*y];
+        const residual=(p,G)=>G.map((row,i)=>row.reduce((sum,v,j)=>sum+v*p[j],0)-target[i]);
+        let converged=false;
+        for(let i=0;i<100;i++){
+          const G=moments(clip(p)),r=residual(p,G),err=Math.hypot(...r);
+          if(err<1e-9){converged=true;break;}
+          const d=solve3(G,r);if(!d)break;
+          let step=1,accepted=false;
+          for(let j=0;j<35;j++){
+            const trial=p.map((v,k)=>v-step*d[k]);
+            if(Math.hypot(...residual(trial,moments(clip(trial))))<err){p=trial;accepted=true;break;}
+            step*=0.5;
+          }
+          if(!accepted)break;
+        }
+        if(!converged&&Math.hypot(...residual(p,moments(clip(p))))>=1e-8)return bad('Biaxial contact solver did not converge; verify the load case independently.');
+        mode='Biaxial partial contact (compression-only plane)';
+        eq='qmax from vertical force and biaxial moment equilibrium';
+      }
+      const q=(u,v)=>Math.max(0,(p[0]+p[1]*u+p[2]*v)*avg);
+      const poly=clip(p),values=corners.map(v=>q(...v)),qmax=Math.max(...values),qmin=Math.min(...values);
+      if(!poly.length||!Number.isFinite(qmax))return bad('No valid compression contact area.');
+      const Bc=(Math.max(...poly.map(v=>v[0]))-Math.min(...poly.map(v=>v[0])))*B/2;
+      const Lc=(Math.max(...poly.map(v=>v[1]))-Math.min(...poly.map(v=>v[1])))*L/2;
+      // Section along B at the most compressed L edge, so it includes global qmax.
+      const yEdge=p[2]<0?-1:1, a=p[0]+p[2]*yEdge,b=p[1];
+      let left=-1,right=1;
+      if(b>eps)left=Math.max(-1,-a/b);else if(b<-eps)right=Math.min(1,-a/b);
+      return {valid:true,qmax,qmin,Bc,Lc,mode,equation:eq,slice:[left,right],sliceQ:[q(left,yEdge),q(right,yEdge)],biaxial:Math.abs(y)>eps,poly,p,avg};
+    }
+
     function calculate() {
       if (groundModelReady) applyEquivalentGroundParameters();
       updateFootingGeometryInputs();
@@ -1586,89 +1704,48 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       const qd = Phi_B * qu; 
       const Qu = qd * A_prime; 
 
-      // Optional idealised triangular contact pressure for each load case.
-      // Static SLS demand is independently evaluated below using unfactored loads.
-      // For one-axis triangular pressure, resultant lies one-third of contact
-      // length from the compressed edge: C = 3*(D/2-e).
-      // For two axes the user-supplied double-triangular (separable bilinear)
-      // distribution integrates to V = qmax*Bc*Lc/4; it is NOT the same as a
-      // planar triangular pyramid, which has a different volume coefficient.
+      // Preserve saved project option keys ("rectangular" and "triangular").
       const pressureChoice = document.getElementById('uls-pressure-distribution').value;
+      const automaticPressure = pressureChoice === 'triangular';
       const triDetails = document.getElementById('triangular-pressure-details');
-      triDetails.style.display = pressureChoice === 'triangular' ? '' : 'none';
-      let applied_pressure = V_star / A_prime;
-      let triangularValid = true;
-      if (pressureChoice === 'triangular') {
-        const modeEl = document.getElementById('triangular-pressure-mode');
-        const bEl = document.getElementById('triangular-contact-b');
-        const lEl = document.getElementById('triangular-contact-l');
-        const eqEl = document.getElementById('triangular-pressure-equation');
-        const warnEl = document.getElementById('triangular-pressure-warning');
-        let mode = '', equation = '', warning = '';
-        let Bc = B, Lc = L;
-        if (isCircularFooting) {
-          triangularValid = false;
-          warning = 'Triangular pressure option applies to rectangular/square footings only.';
-        } else if (outsideFootprint || V_star <= 0) {
-          triangularValid = false;
-          warning = 'Invalid resultant or vertical load; triangular pressure cannot be determined.';
-        } else {
-          const triB = eb > B / 6 + 1e-9;
-          const triL = el > L / 6 + 1e-9;
-          if (triB) Bc = 3 * (B / 2 - eb);
-          if (triL) Lc = 3 * (L / 2 - el);
-          if (Bc <= 0 || Lc <= 0 || Bc > B + 1e-8 || Lc > L + 1e-8) {
-            triangularValid = false;
-            warning = 'Calculated triangular contact dimensions fall outside the footing.';
-          } else if (triB && triL) {
-            mode = 'Double-triangular (both directions)';
-            equation = 'q<sub>d,max</sub> = 4V* / (B<sub>c</sub> L<sub>c</sub>)';
-            applied_pressure = 4 * V_star / (Bc * Lc);
-          } else if (triB || triL) {
-            mode = triB ? 'Triangular along B; uniform along L' : 'Triangular along L; uniform along B';
-            equation = 'q<sub>d,max</sub> = 2V* / (B<sub>c</sub> L<sub>c</sub>)';
-            applied_pressure = 2 * V_star / (Bc * Lc);
-          } else {
-            // Fully compressed footing: linear contact distribution with
-            // nonzero minimum pressure; triangular formula is not applicable.
-            triangularValid = false;
-            warning = 'No axis has eccentricity greater than D/6. Contact is not triangular; select Rectangular or use a linear/trapezoidal analysis.';
-          }
-        }
-        modeEl.textContent = mode || 'Not applicable';
-        bEl.textContent = Number.isFinite(Bc) ? Bc.toFixed(3) : '—';
-        lEl.textContent = Number.isFinite(Lc) ? Lc.toFixed(3) : '—';
-        eqEl.innerHTML = equation;
-        warnEl.textContent = warning;
-        if (!triangularValid) applied_pressure = NaN;
-      }
+      triDetails.style.display = automaticPressure ? '' : 'none';
+      const validULS = !outsideFootprint && !circularOutside && V_star>0;
+      const contact = automaticPressure && validULS ? foundationContactPressure(B,L,V_star,xGoverning-B/2,yGoverning-L/2,isCircularFooting) : null;
+      const pressurePrefix=activeLoadCase==='sls1'?'SLS1':activeLoadCase==='sls2'?'SLS2':'ULS';
+      let applied_pressure = validULS ? (automaticPressure ? (contact?.qmax ?? NaN) : V_star/A_prime) : NaN;
       const pressureLabel = document.getElementById('bearing-pressure-label');
-      if (pressureChoice === 'triangular') {
-        pressureLabel.innerHTML = (activeLoadCase === 'sls1' ? 'SLS1' : activeLoadCase === 'sls2' ? 'SLS2' : 'ULS') + ' Maximum Triangular Bearing Pressure q<sub>d,max</sub> (kPa):';
-      } else {
-        pressureLabel.innerHTML = (activeLoadCase === 'sls1' ? 'SLS1' : activeLoadCase === 'sls2' ? 'SLS2' : 'ULS') + ' Bearing Pressure q<sub>d</sub> (kPa):';
-      }
-      // Static SLS uses its own unfactored axial load and footing self-weight.
-      // The same pressure-distribution selection applies when a moment is specified.
-      let SLS_pressure = V / A_prime;
-      let slsTriangularValid = true;
-      if (activeLoadCase === 'static' && pressureChoice === 'triangular') {
-        const Wss = Number.isFinite(staticV) ? staticV : 0;
-        const Vsls = Wss + Wc;
-        const xs = Vsls > 0 ? (momentIncludesOffset ? B / 2 : offsetTotalVertical ? loadX : (Wss * loadX + Wc * B / 2) / Vsls) : NaN;
-        const ys = Vsls > 0 ? (momentIncludesOffset ? L / 2 : offsetTotalVertical ? loadY : (Wss * loadY + Wc * L / 2) / Vsls) : NaN;
-        const exs = Math.max(Math.abs(xs + Math.abs(Mx_star)/Vsls - B/2),
-                             Math.abs(xs - Math.abs(Mx_star)/Vsls - B/2));
-        const eys = Math.max(Math.abs(ys + Math.abs(My_star)/Vsls - L/2),
-                             Math.abs(ys - Math.abs(My_star)/Vsls - L/2));
-        const bcS = exs > B/6 ? 3*(B/2-exs) : B;
-        const lcS = eys > L/6 ? 3*(L/2-eys) : L;
-        const tbs = exs > B/6, tls = eys > L/6;
-        slsTriangularValid = !isCircularFooting && Vsls > 0 && bcS > 0 && lcS > 0 && (tbs || tls);
-        SLS_pressure = slsTriangularValid ? (tbs && tls ? 4 : 2)*Vsls/(bcS*lcS) : NaN;
+      pressureLabel.innerHTML = pressurePrefix + (automaticPressure?' Maximum Bearing Contact Pressure q<sub>max</sub> (kPa):':' Bearing Pressure q<sub>d</sub> (kPa):');
+      // Static SLS: independent eccentricity based on unfactored axial load.
+      let SLS_pressure = NaN, slsContact=null, slsBPrime=B_prime;
+      if(activeLoadCase==='static' && V_sls>0){
+        const Vss=Number.isFinite(staticV)?staticV:0;
+        const xs=momentIncludesOffset?B/2:offsetTotalVertical?loadX:(Vss*loadX+Wc*B/2)/V_sls;
+        const ys=momentIncludesOffset?L/2:offsetTotalVertical?loadY:(Vss*loadY+Wc*L/2)/V_sls;
+        const xp=xs+Math.abs(Mx_star)/V_sls,xm=xs-Math.abs(Mx_star)/V_sls;
+        const yp=ys+Math.abs(My_star)/V_sls,ym=ys-Math.abs(My_star)/V_sls;
+        const sx=Math.abs(xp-B/2)>=Math.abs(xm-B/2)?xp:xm,sy=Math.abs(yp-L/2)>=Math.abs(ym-L/2)?yp:ym;
+        const exs=sx-B/2,eys=sy-L/2;
+        let bs=B-2*Math.abs(exs),ls=L-2*Math.abs(eys);
+        const valid=Number.isFinite(bs+ls)&&bs>0&&ls>0&&loadX>=0&&loadX<=B&&loadY>=0&&loadY<=L&&(!isCircularFooting||Math.hypot(exs,eys)<B/2);
+        if(valid){
+          if(isCircularFooting){const r=B/2,xi=Math.hypot(exs,eys)/r;const area=2*r*r*(Math.acos(xi)-xi*Math.sqrt(1-xi*xi));bs=Math.pow((1-xi)/(1+xi),.25)*Math.sqrt(area);ls=area/bs;}
+          slsBPrime=bs;
+          if(automaticPressure){slsContact=foundationContactPressure(B,L,V_sls,exs,eys,isCircularFooting);SLS_pressure=slsContact.qmax;}
+          else SLS_pressure=V_sls/(bs*ls);
+        }
+      }else if(activeLoadCase!=='static') SLS_pressure=applied_pressure;
+      if(automaticPressure){
+        const fmt=v=>Number.isFinite(v)?v.toFixed(3):'—';
+        document.getElementById('triangular-pressure-mode').textContent=contact?.mode||'Not applicable';
+        document.getElementById('triangular-contact-b').textContent=fmt(contact?.Bc);
+        document.getElementById('triangular-contact-l').textContent=fmt(contact?.Lc);
+        document.getElementById('contact-pressure-min').textContent=Number.isFinite(contact?.qmin)?contact.qmin.toFixed(2):'—';
+        document.getElementById('triangular-pressure-equation').textContent=contact?.valid ? `${contact.equation} = ${contact.qmax.toFixed(2)} kPa` : (contact?.equation||'');
+        document.getElementById('triangular-pressure-warning').textContent=contact?.valid?'':contact?.warning||'Invalid compressive resultant or vertical load.';
+        document.getElementById('static-sls-pressure-detail').textContent=activeLoadCase==='static'?(slsContact?.valid?'SLS: '+slsContact.mode+'; qmin = '+slsContact.qmin.toFixed(2)+' kPa; Bc = '+fmt(slsContact.Bc)+' m; Lc = '+fmt(slsContact.Lc)+' m':'SLS: no valid compression-only equilibrium.'):'';
       }
       const settlementCriteriaValid = Number.isFinite(Set) && Set > 0;
-      const qd_SLS = (!settlementCriteriaValid || v === 1) ? NaN : (Set * E) / (B_prime * (1 - Math.pow(v, 2))); 
+      const qd_SLS = (!settlementCriteriaValid || v === 1) ? NaN : (Set * E) / (slsBPrime * (1 - Math.pow(v, 2))); 
 
       // Rocking critical-contact strip, simplified bearing equation with no
       // surcharge, inclination, depth, shape, compressibility or slope factors.
@@ -1742,7 +1819,11 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       document.getElementById('res_A_prime').innerText = A_prime.toFixed(2);
       document.getElementById('res_Ws').innerText = Wc.toFixed(2);
       document.getElementById('res_V_sls').innerText = V_sls.toFixed(2);
-      document.getElementById('res_V_design').innerText = V_star.toFixed(2); 
+      document.getElementById('res_V_design').innerText = V_star.toFixed(2);
+      const activeSLS=activeLoadCase==='sls1'||activeLoadCase==='sls2';
+      const axialLabel=document.getElementById('design-axial-label');
+      axialLabel.innerHTML=activeSLS?'Design '+pressurePrefix+' Axial Load Vs* (kN):<small style="display:block;color:#64748b;font-size:0.78em;font-weight:400;">(Vss + Wc)</small>':'Design ULS Axial Load V* (kN):<small style="display:block;color:#64748b;font-size:0.78em;font-weight:400;">(Vs + ΦWc)</small>';
+      const totalAxialText=(activeSLS?'Vs*':'V*')+' = '+V_star.toFixed(0)+' kN'; 
       document.getElementById('res_Hw').innerText = Hw.toFixed(2); 
       document.getElementById('res_concrete_effective').innerText = concreteEffectiveUnitWeight.toFixed(2);
       document.getElementById('res_gamma_prime').innerText = gamma_prime_wedge.toFixed(2);
@@ -1796,7 +1877,7 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       document.getElementById('qds').innerText = settlementCriteriaValid && Number.isFinite(qd_SLS) ? qd_SLS.toFixed(2) : 'Enter Settlement Criteria (mm) > 0'; 
       document.getElementById('q_SLS').innerText = Number.isFinite(SLS_pressure) ? SLS_pressure.toFixed(2) : 'N/A';
       const slsLabel = document.querySelector('label[for="q_SLS"]');
-      if (slsLabel) slsLabel.innerHTML = pressureChoice === 'triangular' ? 'SLS Maximum Triangular Bearing Pressure q<sub>s,max</sub> (kPa):' : 'SLS Bearing Pressure q<sub>s</sub> (kPa):'; 
+      if (slsLabel) slsLabel.innerHTML = pressureChoice === 'triangular' ? 'SLS Maximum Bearing Contact Pressure q<sub>s,max</sub> (kPa):' : 'SLS Bearing Pressure q<sub>s</sub> (kPa):'; 
       document.getElementById('R').innerText = reaction.toFixed(2); 
       document.getElementById('BR').innerText = kern.toFixed(2); 
       
@@ -1875,10 +1956,10 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       mainBDim.setAttribute('y1', mainBDimY); mainBDim.setAttribute('y2', mainBDimY);
       document.getElementById('main-b-ticks').setAttribute('d', `M${mainFootX} ${mainBDimY-6}v12 M${mainFootRight} ${mainBDimY-6}v12`);
       document.getElementById('sketchB').setAttribute('y', mainBDimY+17);
-      // Draw V and M at the user-specified structural load position X, not B/2.
-      // Footing self-weight is independently centred in the equilibrium calculations.
-      const mainLoadPx = mainFootX + mainFootW * Math.max(0, Math.min(1, loadX / Math.max(B, 1e-9)));
-      const loadOffset = Math.abs(loadX - B/2) > 1e-6;
+      // Show the total axial load at its combined centroid before the applied moment.
+      // If the entered moment already includes eccentricity, use the base centre.
+      const mainLoadPx = mainFootX + mainFootW * Math.max(0, Math.min(1, xBase / Math.max(B, 1e-9)));
+      const loadOffset = Math.abs(xBase - B/2) > 1e-6;
       for (const id of ['main-centerline','main-centerline-label']) document.getElementById(id).setAttribute('visibility', loadOffset ? 'visible' : 'hidden');
       document.getElementById('main-centerline').setAttribute('x1', mainFootCenter);
       document.getElementById('main-centerline').setAttribute('x2', mainFootCenter);
@@ -1888,7 +1969,7 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       document.getElementById('main-v-arrow').setAttribute('y1', 19);
       document.getElementById('main-v-arrow').setAttribute('y2', Math.max(26,mainTopY-7));
       const mainVLabel = document.getElementById('main-v-label');
-      mainVLabel.textContent = offsetTotalVertical ? `V* = ${V_star.toFixed(0)} kN` : `Ws = ${Ws.toFixed(0)} kN`;
+      mainVLabel.textContent = totalAxialText;
       mainVLabel.setAttribute('x', mainLoadPx + 13);
       mainVLabel.setAttribute('y', 42);
       document.getElementById('sketchM').setAttribute('x', mainLoadPx);
@@ -1934,52 +2015,62 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       document.getElementById('main-slope-angle-label').setAttribute('fill', '#16a34a');
       document.getElementById('main-slope-angle-label').textContent = `ω = ${omegaDeg.toFixed(1)}°`;
 
-      // The rectangular pressure diagram uses B′ (Meyerhof effective area).
-      // A triangular distribution has a DIFFERENT actual contact length Bc =
-      // 3(B/2-eb), not B′ = B-2eb. The resultant is at Bc/3 from the
-      // compressed edge. Use Bc to draw the physical triangular pressure wedge.
-      const visualBPrimeWidth = Math.max(8, Math.min(mainFootW, mainFootW * (Math.min(B_prime,B) / Math.max(B,0.001))));
+      // Equivalent pressure on B′, or the selected compression-only section.
       const isMomentPositive = xGoverning >= B / 2;
-      const pressureIsTriB = pressureChoice === 'triangular' && triangularValid && !isCircularFooting && eb > B/6 + 1e-9;
-      const pressureIsTriLOnly = pressureChoice === 'triangular' && triangularValid && !pressureIsTriB;
-      const contactB = pressureIsTriB ? Math.max(0, 3*(B/2-eb)) : B_prime;
-      const visualContactWidth = Math.max(1, Math.min(mainFootW, mainFootW * contactB / Math.max(B,0.001)));
-      const visualStartX = isMomentPositive ? mainFootRight - visualContactWidth : mainFootX;
-      const pressBox = document.getElementById('press-rect');
-      const pressTriangle = document.getElementById('press-triangle');
-      pressBox.setAttribute('visibility', pressureIsTriB ? 'hidden' : 'visible');
-      pressTriangle.setAttribute('visibility', pressureIsTriB ? 'visible' : 'hidden');
-      pressBox.setAttribute('x', visualStartX);
-      pressBox.setAttribute('y', mainBaseY);
-      pressBox.setAttribute('width', visualContactWidth);
-      pressBox.setAttribute('height', 13);
-      const pressureDepth = 38;
-      if (pressureIsTriB) {
-        const outerEdge = isMomentPositive ? mainFootRight : mainFootX;
-        const zeroEdge = isMomentPositive ? visualStartX : visualStartX + visualContactWidth;
-        pressTriangle.setAttribute('points', `${zeroEdge},${mainBaseY} ${outerEdge},${mainBaseY} ${outerEdge},${mainBaseY+pressureDepth}`);
+      const pressBox=document.getElementById('press-rect');
+      const pressTriangle=document.getElementById('press-triangle');
+      const validPressure=Number.isFinite(applied_pressure)&&applied_pressure>0;
+      const showActual=automaticPressure&&contact?.valid&&validPressure;
+      const showUniform=!automaticPressure&&validPressure;
+      const width=showActual?(contact.slice[1]-contact.slice[0])*mainFootW/2:mainFootW*Math.min(1,B_prime/B);
+      const left=showActual?mainFootX+(contact.slice[0]+1)*mainFootW/2:isMomentPositive?mainFootRight-width:mainFootX;
+      const right=left+width,depth=30;
+      const qLeft=showActual?contact.sliceQ[0]:applied_pressure;
+      const qRight=showActual?contact.sliceQ[1]:applied_pressure;
+      const depthLeft=showActual?depth*qLeft/contact.qmax:depth;
+      const depthRight=showActual?depth*qRight/contact.qmax:depth;
+      pressBox.setAttribute('visibility',showUniform?'visible':'hidden');
+      pressTriangle.setAttribute('visibility',showActual?'visible':'hidden');
+      pressBox.setAttribute('x',left);pressBox.setAttribute('y',mainBaseY);
+      pressBox.setAttribute('width',showUniform?width:0);pressBox.setAttribute('height',depth);
+      if(showActual) pressTriangle.setAttribute('points',`${left},${mainBaseY} ${right},${mainBaseY} ${right},${mainBaseY+depthRight} ${left},${mainBaseY+depthLeft}`);
+      for(let i=0;i<5;i++){
+        const arrow=document.getElementById('p-arr-'+i),f=(i+.5)/5;
+        const len=depthLeft+(depthRight-depthLeft)*f,ax=left+width*f;
+        arrow.setAttribute('visibility',validPressure&&len>3?'visible':'hidden');
+        arrow.setAttribute('d',validPressure?`M${ax} ${mainBaseY+Math.max(3,len)}V${mainBaseY+2}`:'');
       }
-      for (let i = 0; i < 5; i++) {
-        const fraction = (i + 0.5)/5;
-        const arrowX = visualStartX + visualContactWidth*fraction;
-        const relative = isMomentPositive ? fraction : 1-fraction;
-        const arrowLength = pressureIsTriB ? Math.max(3,pressureDepth*relative) : 27;
-        document.getElementById(`p-arr-${i}`).setAttribute('d', `M${arrowX} ${mainBaseY+arrowLength}V${mainBaseY+2}`);
+      const labelElement=document.getElementById('sketch_qu_val');
+      labelElement.setAttribute('x',mainFootCenter);
+      labelElement.setAttribute('y',mainBaseY+44);
+      const pressureText=Number.isFinite(applied_pressure)?applied_pressure.toFixed(2):'N/A';
+      const minLabel=document.getElementById('sketch_qmin_val');
+      minLabel.setAttribute('visibility',showActual?'visible':'hidden');
+      labelElement.setAttribute('text-anchor','middle');
+      if(showActual){
+        const maxOnRight=qRight>=qLeft;
+        const offset=Math.max(52,width/2-12);
+        const center=(left+right)/2;
+        const lowX=Math.max(60,Math.min(580,center-offset));
+        const highX=Math.max(60,Math.min(580,center+offset));
+        labelElement.setAttribute('x',maxOnRight?highX:lowX);
+        minLabel.setAttribute('x',maxOnRight?lowX:highX);
+        minLabel.setAttribute('y',mainBaseY+44);
+        labelElement.textContent=`qmax = ${contact.qmax.toFixed(2)} kPa`;
+        minLabel.textContent=`qmin = ${contact.qmin.toFixed(2)} kPa`;
+      }else{
+        labelElement.textContent=showUniform?`q = ${pressureText} kPa; B′ = ${B_prime.toFixed(2)} m`:'Contact pressure unavailable';
       }
-      const labelElement = document.getElementById('sketch_qu_val');
-      labelElement.setAttribute('x', visualStartX + visualContactWidth/2);
-      labelElement.setAttribute('y', Math.min(210,mainBaseY+57));
-      const pressureText = Number.isFinite(applied_pressure) ? applied_pressure.toFixed(2) : 'N/A';
-      labelElement.textContent = pressureIsTriB
-        ? `qmax = ${pressureText} kPa; Bc = ${contactB.toFixed(2)} m`
-        : pressureIsTriLOnly
-          ? `qmax = ${pressureText} kPa; triangular along L (plan view)`
-          : `q = ${pressureText} kPa; B′ = ${B_prime.toFixed(2)} m`;
-      // B dimension spans the concrete footing edges.
-      document.getElementById('sketchB').setAttribute('x', mainFootCenter);
-      document.getElementById('sketchB').setAttribute('y', mainBDimY + 18);
-      document.getElementById('sketchType').textContent = pressureIsTriB ? `${document.getElementById('footing').value.replace(' footing','')} Contact footing width • Bc = ${contactB.toFixed(2)} m • t = ${inputT.toFixed(2)} m • Df = ${Df.toFixed(2)} m` : `${document.getElementById('footing').value.replace(' footing','')} Effective footing width • B′ = ${B_prime.toFixed(2)} m • t = ${inputT.toFixed(2)} m • Df = ${Df.toFixed(2)} m`;
-
+      // Width dimension below the diagram and its pressure label; avoid overlap.
+      const pressureDimY=Math.max(mainBDimY,mainBaseY+57);
+      mainBDim.setAttribute('y1',pressureDimY);mainBDim.setAttribute('y2',pressureDimY);
+      document.getElementById('main-b-ticks').setAttribute('d',`M${mainFootX} ${pressureDimY-6}v12 M${mainFootRight} ${pressureDimY-6}v12`);
+      for(const id of ['main-b-extension-left','main-b-extension-right'])document.getElementById(id).setAttribute('y2',pressureDimY+5);
+      document.getElementById('sketchB').setAttribute('x',mainFootCenter);
+      document.getElementById('sketchB').setAttribute('y',pressureDimY+18);
+      const sketchType=document.getElementById('sketchType');
+      sketchType.setAttribute('y',Math.max(238,pressureDimY+34));
+      sketchType.textContent=showActual?`${contact.mode} • Bc = ${contact.Bc.toFixed(2)} m • Lc = ${contact.Lc.toFixed(2)} m${contact.radial?' (radial section)':contact.biaxial?' (B-section at compressed L edge)':''}`:showUniform?`Equivalent uniform pressure • B′ = ${B_prime.toFixed(2)} m • t = ${inputT.toFixed(2)} m • Df = ${Df.toFixed(2)} m`:'No valid compression contact';
       // --- DYNAMIC GROUNDWATER LEVEL TRACKING ENGINE ---
       const gwLine = document.getElementById('groundwater-line');
       const gwText = document.getElementById('groundwater-text');
@@ -2004,8 +2095,8 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       const footingThickPx = Math.max(5, Math.min(70, Math.max(0, parseFloat(document.getElementById('t').value) || 0) * 45));
       const topY = (Df <= 0) ? groundY - footingThickPx : baseY - footingThickPx;
       const fullWidthPx = Math.max(40, Math.min(300, 220 * B / 2));
-      const fcTriangular = pressureIsTriB;
-      const fcContactWidth = fcTriangular ? contactB : B_prime;
+      const fcTriangular = false;
+      const fcContactWidth = B_prime;
       const effectiveWidthPx = Math.max(8, Math.min(fullWidthPx, fullWidthPx * (Math.min(fcContactWidth, B) / Math.max(B, 0.1))));
       const fullCenterX = 380;
       const fullLeftX = fullCenterX - fullWidthPx / 2;
@@ -2090,9 +2181,9 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       document.getElementById('fc-hw-line').setAttribute('x1',hwDimX); document.getElementById('fc-hw-line').setAttribute('x2',hwDimX); document.getElementById('fc-hw-line').setAttribute('y1',baseY); document.getElementById('fc-hw-line').setAttribute('y2',wedgeBottomY);
       document.getElementById('fc-hw-ticks').setAttribute('d',`M${hwDimX-6} ${baseY}h12 M${hwDimX-6} ${wedgeBottomY}h12`);
       document.getElementById('fc-hw-label').setAttribute('x',Math.min(720,hwDimX+8)); document.getElementById('fc-hw-label').setAttribute('y',(baseY+wedgeBottomY)/2); document.getElementById('fc-hw-label').textContent=`Hw = ${Hw.toFixed(2)} m`;
-      // Applied structural V and M follow the entered X coordinate; show the
-      // foundation centreline separately whenever X differs from B/2.
-      const fcLoadPx = fullLeftX + fullWidthPx * Math.max(0, Math.min(1, loadX / Math.max(B, 1e-9)));
+      // Show the total axial load at its combined centroid before the applied moment.
+      // Show the foundation centreline separately when the centroid is offset.
+      const fcLoadPx = fullLeftX + fullWidthPx * Math.max(0, Math.min(1, xBase / Math.max(B, 1e-9)));
       for (const id of ['fc-centerline','fc-centerline-label']) document.getElementById(id).setAttribute('visibility', loadOffset ? 'visible' : 'hidden');
       document.getElementById('fc-centerline').setAttribute('x1',fullCenterX);
       document.getElementById('fc-centerline').setAttribute('x2',fullCenterX);
@@ -2103,7 +2194,7 @@ document.addEventListener(&#x27;input&#x27;,refresh);document.addEventListener(&
       document.getElementById('fc-v-arrow').setAttribute('x1',fcLoadPx); document.getElementById('fc-v-arrow').setAttribute('x2',fcLoadPx);
       document.getElementById('fc-v-arrow').setAttribute('y1',38); document.getElementById('fc-v-arrow').setAttribute('y2',Math.max(48,topY-6));
       document.getElementById('fc-v-label').setAttribute('x',fcLoadPx+12); document.getElementById('fc-v-label').setAttribute('y',Math.max(45,topY-14));
-      document.getElementById('fc-v-label').textContent=offsetTotalVertical ? `V* = ${V_star.toFixed(0)} kN` : `Ws = ${Ws.toFixed(0)} kN`;
+      document.getElementById('fc-v-label').textContent=totalAxialText;
       // Orange lateral load arrow meets the left edge of the footing.
       const hY = topY + Math.max(3,(baseY-topY)/2);
       document.getElementById('fc-h-arrow').setAttribute('x1',Math.max(8,fullLeftX-62)); document.getElementById('fc-h-arrow').setAttribute('x2',fullLeftX-3);
@@ -2663,6 +2754,7 @@ function printAllLoadCases() {
       svg.querySelectorAll('.print-svg-fallback').forEach(el => el.remove());
       svg.querySelectorAll('[marker-end]').forEach(shape => {
         let a,b;
+        if(shape.getAttribute('visibility')==='hidden')return;
         try {
           if (shape.tagName.toLowerCase() === 'line') {
             a = {x:+shape.getAttribute('x1'),y:+shape.getAttribute('y1')};
@@ -2684,8 +2776,13 @@ function printAllLoadCases() {
           shape.parentNode.appendChild(element('polygon',{points,fill:color,stroke:'none'}));
         } catch(e) { /* Skip zero-length/unsupported SVG geometry. */ }
       });
+      const polygon=svg.querySelector('#press-triangle');
+      if(polygon&&polygon.getAttribute('visibility')==='visible'){
+        const overlay=element('polygon',{points:polygon.getAttribute('points'),fill:'#f59e0b','fill-opacity':'0.12',stroke:'#d97706','stroke-width':'1.2'});
+        polygon.parentNode.insertBefore(overlay,polygon.nextSibling);
+      }
       const rect=svg.querySelector('#press-rect');
-      if(rect && rect.getAttribute('fill')?.includes('foundation-pressure-hatch')) {
+      if(rect && rect.getAttribute('visibility')!=='hidden' && rect.getAttribute('fill')?.includes('foundation-pressure-hatch')) {
         const x=+rect.getAttribute('x'),y=+rect.getAttribute('y'),w=+rect.getAttribute('width'),h=+rect.getAttribute('height');
         if(w>0 && h>0) {
           // Diagonal hatch, clipped mathematically to the live pressure rectangle.
